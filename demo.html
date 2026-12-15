@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#ffd1e3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sample Birthday Surprise 🎁">
+<meta property="og:description" content="Someone made something special for you. Tap to open 💝">
+<title>Sample Birthday Surprise 🎁</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Trebuchet MS',system-ui,sans-serif;background:linear-gradient(160deg,#ffd6e7,#e5d4ff);color:#4a1f3d;min-height:100vh;text-align:center;overflow-x:hidden}
+main{max-width:440px;margin:auto;padding:28px 18px 130px}
+.card{background:#fff;border-radius:24px;padding:26px 20px;box-shadow:0 10px 30px #b4487a33;animation:pop .5s}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+h1{font-size:1.7rem;margin-bottom:12px}p{line-height:1.6;margin:10px 0}
+.big{font-size:5rem;display:block;margin:10px auto;background:none;border:0;cursor:pointer;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+button.btn{font:inherit;font-weight:bold;border:0;border-radius:30px;padding:12px 24px;margin:8px 4px;background:#e8518d;color:#fff;cursor:pointer}
+button.alt{background:#f3e3ee!important;color:#4a1f3d!important}
+input,textarea{width:100%;font:inherit;padding:10px;margin:4px 0 12px;border:2px solid #f3c4da;border-radius:12px}
+label{display:block;text-align:left;font-weight:bold;font-size:.9rem}
+.cake{position:relative;width:220px;height:190px;margin:30px auto 10px}
+.layer{position:absolute;left:0;right:0;bottom:0;height:70px;border-radius:14px;background:#c9785d;border-top:18px solid #ff9fc2}
+.layer.top{left:35px;right:35px;bottom:70px;height:60px}
+.candles{position:absolute;bottom:130px;left:0;right:0;display:flex;justify-content:center;gap:22px}
+.candle{width:10px;height:36px;background:repeating-linear-gradient(45deg,#7cc6ff 0 5px,#fff 5px 10px);position:relative;border:0;cursor:pointer}
+.candle::after{content:'🔥';position:absolute;top:-24px;left:-7px;font-size:18px}
+.candle.off::after{content:'💨'}
+.balloons{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0}
+.balloon{font-size:3.6rem;background:none;border:0;cursor:pointer;animation:bob 2s infinite}
+.balloon:nth-child(even){animation-delay:.6s}
+.reason{min-height:56px;font-weight:bold;font-size:1.1rem}
+.photos figure{background:#fff;padding:10px 10px 16px;box-shadow:0 6px 18px #0002;margin:18px 6px;transform:rotate(-3deg)}
+.photos figure:nth-child(even){transform:rotate(3deg)}
+.photos img{width:100%;display:block}
+#msg{white-space:pre-wrap;text-align:left;min-height:120px}
+#player{position:fixed;right:10px;bottom:10px;width:200px;height:113px;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px #0005;display:none}
+#player iframe{width:100%;height:100%;border:0}
+.fall{position:fixed;top:-40px;pointer-events:none;font-size:1.5rem;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+body{font-family:'Fredoka','Trebuchet MS',sans-serif;background:radial-gradient(#fff 2.5px,transparent 3px) 0 0/34px 34px,linear-gradient(160deg,#ffd1e3,#e8d8ff 60%,#d3ecff);background-attachment:fixed}
+main{position:relative;z-index:1}
+.card{border:4px dashed #ff9fc2;outline:8px solid #fff;margin:34px 0 10px;position:relative;transition:transform .25s}
+.card::before{content:'🎀';position:absolute;top:-30px;left:50%;translate:-50%;font-size:2.6rem}
+.card::after{content:'🌸 🧸 💗 🧁 🌸';display:block;margin-top:16px;letter-spacing:4px}
+h1{font-family:'Pacifico',cursive;font-weight:400;color:#d6336c;font-size:1.8rem;line-height:1.5}
+button.btn{box-shadow:0 5px 0 #b32e63;transition:transform .15s,filter .15s}
+button.btn:hover{transform:translateY(-3px) scale(1.07);filter:brightness(1.1)}
+button.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b32e63}
+.big:hover{animation:wiggle .4s infinite}
+@keyframes wiggle{25%{transform:rotate(-12deg) scale(1.1)}75%{transform:rotate(12deg) scale(1.1)}}
+.teddy{width:170px;display:block;margin:6px auto;cursor:pointer;animation:bob 2.2s infinite;transition:scale .2s}
+.teddy:hover{scale:1.12}
+.bg{position:fixed;bottom:-50px;pointer-events:none;opacity:.6;animation:rise linear infinite;z-index:0}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg)}}
+.spark{position:fixed;pointer-events:none;font-size:.9rem;z-index:9;animation:gone .7s forwards}
+@keyframes gone{to{opacity:0;transform:translateY(22px) scale(.3)}}
+.layer{background:radial-gradient(circle at 50% 0,#ff9fc2 9px,transparent 10px) 0 0/22px 20px repeat-x,#c9785d;border-top-color:#ff9fc2}
+.layer::after{content:'🍓 🍒 🍓 🍒';position:absolute;left:0;right:0;bottom:10px;white-space:nowrap}
+.layer.top::after{content:'💗 ⭐ 💗'}
+.balloons{gap:14px;margin:24px 0 40px}
+.balloon{width:62px;height:76px;border-radius:50% 50% 48% 48%;border:0;font-size:1.4rem;background:radial-gradient(circle at 32% 28%,#fff 0 7px,#ff7fae 20px);position:relative;margin-bottom:24px}
+.balloon::after{content:'〰';position:absolute;bottom:-26px;left:17px;rotate:90deg;color:#a66;font-size:1.4rem}
+.balloon:hover{scale:1.18}
+.balloon:disabled{background:#fff0f6;animation:none}
+.reason{background:#fff0f6;border-radius:18px;padding:14px}
+#msg{background:repeating-linear-gradient(#fffaf0 0 29px,#f3d9c0 29px 30px);line-height:30px;padding:0 14px;border-radius:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.tile{font:inherit;min-height:110px;padding:10px;border-radius:22px;border:3px dotted #e8518d;background:#fff0f6;color:#4a1f3d;cursor:pointer;transition:.25s}
+.tile:hover{transform:rotate(-4deg) scale(1.07);background:#ffe0ee}
+.photos figure{position:relative;border-radius:8px;transition:.3s}
+.photos figure:hover{transform:scale(1.05)}
+.photos figure::before{content:'🎀';position:absolute;top:-16px;left:50%;translate:-50%;font-size:1.8rem}
+figcaption{margin-top:8px}
+.drop{display:block;text-align:center;border:3px dashed #e8518d;border-radius:20px;padding:18px;background:#fff0f6;cursor:pointer;margin:10px 0}
+.drop:hover{background:#ffe0ee}.drop input{display:none}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.thumbs img{width:70px;height:70px;object-fit:cover;border-radius:14px;border:3px solid #ff9fc2}
+#player{height:auto;background:#fff;border:3px solid #ff9fc2;z-index:5}
+#player iframe{height:113px}
+#player a,#player button{display:block;width:100%;font:inherit;padding:10px;border:0;background:#e8518d;color:#fff;text-decoration:none;cursor:pointer}
+/* v2 additions */
+.occ{display:flex;flex-wrap:wrap;justify-content:center;margin:6px 0 14px}
+.occ button.btn{padding:9px 16px;font-size:.95rem}
+.occ button.on{background:#e8518d!important;color:#fff!important}
+.note{font-size:.82rem;color:#8a5a78;text-align:left;margin:-6px 0 12px}
+.steps{text-align:left;font-size:.88rem;background:#fff0f6;border-radius:16px;padding:12px 16px;margin-top:14px}
+button.skip{font-size:.85rem;padding:7px 16px;margin:4px 0 10px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="player"></div>
+<script id="gift-data" type="application/json">{"occ": "friend", "name": "Bestie", "from": "Your Friend", "song": "", "msg": "Happy Birthday! 🎉\n\nThis is a sample gift made with Cute Surprise Studio. Your real gift will have your own message, photos and song.\n\nHope your day is full of cake and smiles. 🥳", "reasons": "You always make me laugh 😂\nYou listen without judging 🫶\nYou show up when it matters 💪\nYou're one of a kind ✨", "photos": []}</script>
+<script>
+const SOURCE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const app=document.getElementById('app');
+
+/* ---------- Occasion modes: all the wording lives here ---------- */
+const OCC={
+ partner:{label:'💑 Partner',
+  hello:n=>`Hey ${n||'Love'} 🥺`,tease:'Teddy has something special for you. Tap the gift!',
+  q:'Do you love me?',yes:'Yes! 😍',hugH:'I knew it!',hugP:'Virtual hug delivered. Now, something sweet is waiting...',
+  balP:'Each one has a reason why I love you',cpH:'Your love coupons 🎟️',cpP:'Open all four. Screenshot and redeem anytime!',
+  cp:[['🤗','Unlimited hugs coupon'],['🍕','One food date, my treat'],['🎬','Movie night, you pick'],['😇','You win one argument']],
+  sign:f=>`With all my love, ${f} ❤️`,signD:'I love you ❤️',
+  msg:"Happy Birthday my love! ❤️\n\nThank you for making my ordinary days feel special. I hope this year gives you everything you're wishing for.\n\nI'm always your biggest cheerleader. 🥰",
+  reasons:"Your smile 😊\nHow you care for me 🫶\nYour silly jokes 😂\nYou feel like home 🏡\nYou're simply YOU 💖"},
+ friend:{label:'👯 Friend',
+  hello:n=>`Hey ${n||'bestie'} 🥳`,tease:'Teddy has a birthday surprise for you. Tap the gift!',
+  q:'Are we best friends?',yes:'Obviously! 😎',hugH:'I knew it!',hugP:'Virtual hug delivered. Now, something sweet is waiting...',
+  balP:'Each one is a reason why you are my favourite person',cpH:'Your friendship coupons 🎟️',cpP:'Open all four. Screenshot and redeem anytime!',
+  cp:[['☕','Free coffee, my treat'],['🗣️','One late-night gossip session'],['🎬','Movie night, you pick'],['🙏','One favour, no questions']],
+  sign:f=>`Your friend, ${f} 💛`,signD:'Best friends forever 💛',
+  msg:"Happy Birthday! 🎉\n\nThank you for being the person I can be completely myself with. Life is just more fun with you in it.\n\nHere's to another year of great memories and silly moments. 🥳",
+  reasons:"You always make me laugh 😂\nYou listen without judging 🫶\nYou show up when it matters 💪\nOur inside jokes 🤭\nYou're one of a kind ✨"},
+ parent:{label:'🤱 Mom / Dad',
+  hello:n=>`Hey ${n||'Mom/Dad'} 🥹`,tease:'Teddy has a birthday surprise for you. Tap the gift!',
+  q:'Do you love me? 🥺',yes:'Always! 🥰',hugH:'I knew it!',hugP:'Virtual hug delivered. Now, something sweet is waiting...',
+  balP:'Each one is a reason why I am so thankful for you',cpH:'Your special coupons 🎟️',cpP:'Open all four. Redeem anytime!',
+  cp:[['🍳','Breakfast made by me'],['🧹','One day, I do all the chores'],['🍽️','Dinner out, my treat'],['💬','A long chat, phone away']],
+  sign:f=>`With love, ${f} 🤗`,signD:'With all my love 🤗',
+  msg:"Happy Birthday! 🎂\n\nThank you for everything you do for me, even the things I never say out loud. Your love and support mean the world to me.\n\nI hope this year brings you lots of happiness and rest. 🥰",
+  reasons:"You always believe in me 💪\nYour tasty food 🍲\nYour hugs make everything okay 🤗\nYou never gave up on me 🌟\nYou are my first hero 💖"},
+ sibling:{label:'🧑‍🤝‍🧑 Sibling',
+  hello:n=>`Hey ${n||'you'} 😜`,tease:'Teddy has a birthday surprise for you. Tap the gift!',
+  q:'Admit it, I am your favourite sibling!',yes:'Fine, you are! 😂',hugH:'I knew it!',hugP:'Virtual hug delivered. Now, something sweet is waiting...',
+  balP:'Each one is something I secretly love about you',cpH:'Your sibling coupons 🎟️',cpP:'Open all four. Redeem anytime!',
+  cp:[['📺','You pick the TV for a day'],['🍫','I share my snacks, no fight'],['🧽','One chore, I do it for you'],['🛡️','One free pass in a fight']],
+  sign:f=>`Your annoying sibling, ${f} 😜`,signD:'Love you, annoying one 😜',
+  msg:"Happy Birthday! 🎉\n\nWe fight, we tease, but I wouldn't trade you for anything. Thanks for always having my back.\n\nHope this year is full of good surprises (and cake). 🎂",
+  reasons:"You always have my back 🛡️\nYour terrible jokes 😂\nWe grew up together 🧸\nYou never tell on me (mostly) 🤫\nYou're my forever partner in crime 💖"}
+};
+const O=()=>OCC[(data&&data.occ)||'partner']||OCC.partner;
+
+let data=JSON.parse(document.getElementById('gift-data').textContent);
+let draft=data||{occ:'partner',name:'',from:'',song:'',msg:OCC.partner.msg,reasons:OCC.partner.reasons,photos:[]};
+let preview=false;
+
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function btn(text,fn,cls){const b=el('button',text,'btn '+(cls||''));b.onclick=fn;return b}
+function screen(...kids){const c=el('div','','card');c.append(...kids);app.replaceChildren(c);scrollTo(0,0);return c}
+function rain(list,n){for(let i=0;i<n;i++){const s=el('span',list[i%list.length],'fall');s.style.left=Math.random()*95+'vw';s.style.animationDuration=2+Math.random()*3+'s';document.body.append(s);setTimeout(()=>s.remove(),5200)}}
+function ytId(url){const m=(url||'').match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/);return m?m[1]:null}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function playSong(){const p=document.getElementById('player');if(p.firstChild)return;const id=ytId(data.song);
+ if(data.mp3){const au=new Audio(data.mp3);au.loop=true;const t=el('button','⏸️ Pause song');t.onclick=()=>au.paused?au.play():au.pause();au.onplay=()=>t.textContent='⏸️ Pause song';au.onpause=()=>t.textContent='🎵 Play song';p.append(t);au.play().catch(()=>t.textContent='🎵 Play song');p.au=au}
+ else if(id){if(location.protocol.startsWith('http')){const f=document.createElement('iframe');f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';f.src=`https://www.youtube.com/embed/${id}?autoplay=1&loop=1&playlist=${id}&playsinline=1`;p.append(f)}
+  const l=el('a','▶️ Open song in YouTube');l.href=`https://www.youtube.com/watch?v=${id}`;l.target='_blank';l.rel='noopener';p.append(l)}
+ if(p.firstChild)p.style.display='block'}
+function stopSong(){const p=document.getElementById('player');if(p.au){p.au.pause();p.au=null}p.replaceChildren();p.style.display='none'}
+
+const TEDDY=`<svg viewBox="0 0 200 200" class="teddy" role="img" aria-label="Teddy bear"><g fill="#c98d63"><circle cx="55" cy="45" r="25"/><circle cx="145" cy="45" r="25"/><ellipse cx="100" cy="155" rx="55" ry="42"/><circle cx="52" cy="180" r="19"/><circle cx="148" cy="180" r="19"/><circle cx="100" cy="82" r="60"/></g><g fill="#f6d3b3"><circle cx="55" cy="45" r="12"/><circle cx="145" cy="45" r="12"/><ellipse cx="100" cy="103" rx="27" ry="21"/></g><g fill="#3b2015"><circle cx="77" cy="77" r="7"/><circle cx="123" cy="77" r="7"/><ellipse cx="100" cy="94" rx="9" ry="6"/></g><path d="M88 106q12 11 24 0" stroke="#3b2015" stroke-width="3" fill="none"/><g fill="#ff8fb5" opacity=".7"><circle cx="62" cy="97" r="9"/><circle cx="138" cy="97" r="9"/></g><path d="M100 180C45 145 75 115 100 138C125 115 155 145 100 180Z" fill="#e8518d"/></svg>`;
+function teddy(){const d=el('div');d.innerHTML=TEDDY;d.onclick=()=>rain(['💗','🧸'],12);return d}
+const ICONS=['💗','🧸','🎈','🧁','🌸','⭐','🍓','🎀'];
+for(let i=0;i<14;i++){const s=el('span',ICONS[i%ICONS.length],'bg');s.style.left=i*7+'vw';s.style.fontSize=1+Math.random()+'rem';s.style.animationDuration=9+Math.random()*10+'s';s.style.animationDelay=-Math.random()*15+'s';document.body.append(s)}
+let last=0;addEventListener('pointermove',e=>{if(Date.now()-last<80)return;last=Date.now();const s=el('span','💖','spark');s.style.left=e.clientX+8+'px';s.style.top=e.clientY+8+'px';document.body.append(s);setTimeout(()=>s.remove(),700)});
+
+function surprises(){
+ const items=O().cp;
+ const g=el('div','','grid'),next=el('div');let left=items.length;
+ items.forEach(([icon,text])=>{const t=el('button','🎁 Tap me','tile');t.onclick=()=>{if(t.dataset.o)return;t.dataset.o=1;t.textContent=icon+' '+text;rain([icon,'✨'],10);if(!--left)next.append(btn('One more thing 💝',finale))};g.append(t)});
+ screen(el('h1',O().cpH),el('p',O().cpP),g,next);
+}
+function start(){
+ document.title=data.name?`A Surprise For ${data.name} 🎁`:'A Surprise For You 🎁';
+ const gift=el('button','🎁','big');gift.setAttribute('aria-label','Open gift');gift.onclick=()=>{playSong();rain(['💖','✨','🌸'],30);question()};
+ screen(el('h1',O().hello(data.name)),teddy(),el('p',O().tease),gift);
+}
+function question(){
+ const no=btn('No 🙈',()=>dodge(),'alt');let tries=0;
+ const lines=['Are you sure? 🥺','Think again 😤','Wrong button!','Nice try 😜','Only YES allowed 💘'];
+ const hint=el('p','');
+ function dodge(){hint.textContent=lines[tries++%lines.length];no.style.transform=`translate(${Math.random()*120-60}px,${Math.random()*70}px)`}
+ no.onpointerenter=dodge;
+ screen(teddy(),el('h1',O().q),btn(O().yes,hug),no,hint);
+}
+function hug(){rain(['❤️','💕'],30);screen(teddy(),el('h1',O().hugH),el('p',O().hugP),btn('Show me 🍰',cake))}
+function cake(){
+ let left=3;const c=el('div','','cake'),row=el('div','','candles'),next=el('div');
+ for(let i=0;i<3;i++){const k=el('button','','candle');k.setAttribute('aria-label','Blow candle');k.onclick=()=>{if(k.classList.contains('off'))return;k.classList.add('off');if(!--left){rain(['🎉','🎊','✨'],45);next.append(el('h1','Yayyy! 🥳'),btn('Balloons time 🎈',balloons))}};row.append(k)}
+ c.append(el('div','','layer'),el('div','','layer top'),row);
+ screen(el('h1','Make a wish ✨'),el('p','Tap each candle to blow it out'),c,next);
+}
+function balloons(){
+ const reasons=data.reasons.split('\n').filter(x=>x.trim()),box=el('div','','balloons'),say=el('p','','reason'),next=el('div');let left=reasons.length;
+ reasons.forEach((r,i)=>{const b=el('button','🎈','balloon');b.textContent='💗';b.style.filter=`hue-rotate(${i*67}deg)`;b.onclick=()=>{if(b.disabled)return;b.disabled=true;b.textContent='💥';say.textContent=r;if(!--left)next.append(btn('Read my letter 💌',letter))};box.append(b)});
+ screen(el('h1','Pop the balloons!'),el('p',O().balP),box,say,next);
+ if(!left)next.append(btn('Read my letter 💌',letter));
+}
+function letter(){
+ const m=el('p');m.id='msg';const next=el('div');const chars=[...data.msg];let i=0;
+ const skip=btn('Skip ⏭️',()=>{i=chars.length},'alt skip');
+ screen(el('h1','For you 💌'),m,skip,next);
+ (function type(){
+  if(!m.isConnected)return;
+  if(i<chars.length){m.textContent=chars.slice(0,++i).join('');setTimeout(type,35)}
+  else{m.textContent=data.msg;skip.remove();next.append(btn(data.photos.length?'Our memories 📸':'More surprises 🎟️',data.photos.length?memories:surprises))}
+ })();
+}
+function memories(){
+ const g=el('div','','photos');data.photos.forEach(src=>{const f=el('figure'),im=el('img');im.src=src;im.alt='Our memory';f.append(im,el('figcaption',['My favourite 💗','Us being cute 🧸','Best day ✨','Forever 🌸'][g.children.length%4]));g.append(f)});
+ screen(el('h1','Us 🫶'),g,btn('Another surprise 🎟️',surprises));
+}
+function finale(){
+ rain(['🎈','💖','🎂','✨'],60);
+ const c=screen(teddy(),el('div','🎂🧁🍰','big'),el('h1',`Happy Birthday ${data.name||''}!`.replace(' !','!')),el('p',data.from?O().sign(data.from):O().signD),btn('Replay 🔁',start));
+ if(preview)c.append(btn('✏️ Back to editing',()=>{stopSong();data=null;setup()},'alt'));
+}
+function shrink(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.8))};im.onerror=no;im.src=u})}
+
+function pickOcc(k){
+ const old=OCC[draft.occ]||OCC.partner;
+ if(draft.msg===old.msg)draft.msg=OCC[k].msg;
+ if(draft.reasons===old.reasons)draft.reasons=OCC[k].reasons;
+ draft.occ=k;setup();
+}
+function slug(s){return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')||'gift'}
+function setup(){
+ const c=screen(el('h1','🛠️ Set up the gift'),el('p','Only you see this page. The receiver sees only the surprise.'));
+ c.append(el('label','Who is this gift for?'));
+ const occ=el('div','','occ');
+ Object.keys(OCC).forEach(k=>{const b=btn(OCC[k].label,()=>pickOcc(k),'alt'+(draft.occ===k?' on':''));occ.append(b)});
+ c.append(occ);
+ function field(label,key,tag,rows){const l=el('label',label),i=el(tag||'input');if(rows)i.rows=rows;i.value=draft[key];i.oninput=()=>draft[key]=i.value;c.append(l,i)}
+ field('Their name / nickname','name');field('Your name','from');field('YouTube song link','song');
+ c.append(el('p','Tip: a YouTube link is the safest option for music.','note'));
+ field('Birthday message','msg','textarea',7);field('Balloon reasons (one per line)','reasons','textarea',5);
+ function picker(text,accept,multi,fn){const l=el('label',text,'drop'),i=el('input');i.type='file';i.accept=accept;i.multiple=multi;i.onchange=async()=>{await fn([...i.files]);i.value=''};l.append(i);c.append(l)}
+ const song=el('p'),thumbs=el('div','','thumbs');
+ const show=()=>{song.textContent=draft.mp3?'🎶 MP3 added':'No MP3 added';thumbs.replaceChildren(...draft.photos.map((src,n)=>{const im=el('img');im.src=src;im.alt='Tap to remove';im.title='Tap to remove';im.onclick=()=>{draft.photos.splice(n,1);show()};return im}))};
+ picker('🎵 Or add your own MP3 (optional)','audio/*',false,async([x])=>{if(!x)return;if(x.size>8e6)return alert('Please pick a song under 8 MB');draft.mp3=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(x)});show()});
+ c.append(el('p','Use only music you own or royalty-free music. Popular songs can have copyright rules.','note'));
+ c.append(song,btn('Remove MP3',()=>{delete draft.mp3;show()},'alt'));
+ picker('📸 Tap to add photos 🧸','image/*',true,async files=>{for(const x of files){try{draft.photos.push(await shrink(x))}catch(e){alert('Could not read '+x.name+'. Try a JPG or PNG.')}}show()});
+ c.append(thumbs,el('p','Tap a photo to remove it'));show();
+ const bad=()=>draft.song.trim()&&!ytId(draft.song)&&(alert('That YouTube link does not look right. Paste a video link.'),true);
+ c.append(btn('👀 Preview',()=>{if(bad())return;preview=true;data=draft;start()}),btn('⬇️ Download gift file',()=>{if(bad())return;
+  const json=JSON.stringify(draft).replace(/</g,'\\u003c');
+  const title=draft.name?`A Surprise For ${draft.name} 🎁`:'A Surprise For You 🎁';
+  const out=SOURCE
+   .replace(/(<script id="gift-data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b)
+   .replace(/<title>[\s\S]*?<\/title>/,()=>`<title>${esc(title)}</title>`)
+   .replace(/(<meta property="og:title" content=")[^"]*(")/,(m,a,b)=>a+esc(title)+b);
+  const a=el('a');a.href=URL.createObjectURL(new Blob([out],{type:'text/html'}));a.download=`gift-${slug(draft.name)}.html`;document.body.append(a);a.click();a.remove();
+  alert('Gift file saved 🎁 Upload it to GitHub Pages or Netlify and send the LINK (not the file).')}));
+ const st=el('div','','steps');
+ st.innerHTML='<b>📤 After download:</b><br>1. Upload the file to GitHub Pages or Netlify.<br>2. Open the link on your phone once to check.<br>3. Send only the link on WhatsApp.';
+ c.append(st);
+}
+data?start():setup();
+</script>
+</body>
+</html>
