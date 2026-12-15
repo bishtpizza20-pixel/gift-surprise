@@ -66,7 +66,7 @@ footer{font-size:.85rem;color:#8a5a78;margin-top:20px}
   <h2>How it works</h2>
   <ol class="steps">
     <li>1️⃣ Pick a package and who it is for</li>
-    <li>2️⃣ Send your details on WhatsApp: name, message, photos, song</li>
+    <li>2️⃣ Send your details in a message: name, message, photos, song</li>
     <li>3️⃣ Pay the advance by UPI</li>
     <li>4️⃣ Get your private link and share it as a surprise 🎉</li>
   </ol>
@@ -78,12 +78,13 @@ footer{font-size:.85rem;color:#8a5a78;margin-top:20px}
   <p><b>Who is it for?</b></p>
   <div class="row" id="occs"></div>
   <input id="who" placeholder="Their name (optional)" maxlength="40" autocomplete="off">
-  <button class="btn" id="wa">💬 Order on WhatsApp</button>
+  <button class="btn" id="wa">💬 Place order</button>
+  <p class="note" id="hint"></p>
   <div id="pay">
     <p><b id="payTitle"></b></p>
     <a class="btn" id="upiBtn" href="#">📲 Pay by UPI</a>
     <p class="note">On a phone this opens your UPI app. Or pay to UPI ID: <b id="upiId"></b></p>
-    <p class="note">After paying, send the payment screenshot on WhatsApp.</p>
+    <p class="note">After paying, send the payment screenshot in the same chat.</p>
   </div>
 </section>
 
@@ -103,7 +104,11 @@ footer{font-size:.85rem;color:#8a5a78;margin-top:20px}
 /* ===== EDIT THESE (only this block) ===== */
 const CONFIG={
   brand:'Cute Surprise Studio',
-  whatsapp:'91XXXXXXXXXX',          // country code + number, digits only, e.g. 919876543210
+  contact:'instagram',              // choose one: 'instagram' | 'telegram' | 'email' | 'whatsapp'
+  instagram:'your_instagram_handle',// without @
+  telegram:'your_telegram_username',// without @ (min 5 characters)
+  email:'yourname@gmail.com',       // use a separate email, not your main one
+  whatsapp:'',                      // optional: country code + number, digits only
   upiId:'yourname@upi',             // your UPI ID
   deliveryTime:'Most gifts are ready within 24 hours after you send all details and pay the advance.',
   advancePercent:50,
@@ -138,7 +143,22 @@ function drawOccs(){
   });
 }
 function advance(){return Math.ceil(pk.price*CONFIG.advancePercent/100)}
-function ready(){return /^\d{10,15}$/.test(CONFIG.whatsapp)}
+const CONTACTS={
+  instagram:{label:'📸 Order on Instagram',copy:true,
+    ok:()=>/^[A-Za-z0-9._]{1,30}$/.test(CONFIG.instagram)&&!/^your_/.test(CONFIG.instagram),
+    go:()=>`https://ig.me/m/${CONFIG.instagram}`},
+  telegram:{label:'✈️ Order on Telegram',copy:true,
+    ok:()=>/^[A-Za-z0-9_]{5,32}$/.test(CONFIG.telegram)&&!/^your_/.test(CONFIG.telegram),
+    go:()=>`https://t.me/${CONFIG.telegram}`},
+  email:{label:'✉️ Order by email',
+    ok:()=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(CONFIG.email)&&!/^yourname@/.test(CONFIG.email),
+    go:m=>`mailto:${CONFIG.email}?subject=${encodeURIComponent('Gift order')}&body=${encodeURIComponent(m)}`},
+  whatsapp:{label:'💬 Order on WhatsApp',
+    ok:()=>/^\d{10,15}$/.test(CONFIG.whatsapp),
+    go:m=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(m)}`}
+};
+const C=CONTACTS[CONFIG.contact]||CONTACTS.instagram;
+$('wa').textContent=C.label;
 function showPay(){
   const box=$('pay');box.style.display='block';
   $('payTitle').textContent=`Advance to pay: ₹${advance()} (of ₹${pk.price})`;
@@ -146,12 +166,17 @@ function showPay(){
   $('upiBtn').href=`upi://pay?pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.brand)}&am=${advance()}&cu=INR&tn=${encodeURIComponent('Gift order')}`;
 }
 $('wa').onclick=()=>{
-  if(!ready()){alert('Owner note: set your WhatsApp number in the CONFIG block of index.html.');return}
+  if(!C.ok()){alert('Owner note: set your contact details in the CONFIG block of index.html.');return}
   const who=$('who').value.trim();
   const msg=`Hi! I want to order the ${pk.name} package (₹${pk.price}) for ${oc}${who?' - name: '+who:''}.`;
-  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+  window.open(C.go(msg),'_blank','noopener');
+  if(C.copy){
+    try{navigator.clipboard&&navigator.clipboard.writeText(msg)}catch(e){}
+    $('hint').textContent='If the chat opens empty, paste this message: '+msg;
+  }else{$('hint').textContent=''}
   showPay();
 };
+
 drawPacks();drawOccs();
 </script>
 </body>
